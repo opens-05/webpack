@@ -1002,6 +1002,17 @@ describe("Validation", () => {
 		`)
 		);
 		createTestCase(
+			"node.global",
+			{ node: { process: false, global: 42 } },
+			(msg) =>
+				expect(msg).toMatchInlineSnapshot(`
+			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
+			 - configuration.node.global should be one of these:
+			   false | true | \\"warn\\"
+			   -> Include a polyfill for the 'global' variable."
+		`)
+		);
+		createTestCase(
 			"process",
 			{
 				process: false
