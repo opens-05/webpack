@@ -970,7 +970,35 @@ describe("Validation", () => {
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.optimization.splitChunks has an unknown property 'automaticNamePrefix'. These properties are valid:
 			   object { automaticNameDelimiter?, cacheGroups?, chunks?, dedupDepth?, defaultSizeTypes?, enforceSizeThreshold?, fallbackCacheGroup?, filename?, hidePathInfo?, maxAsyncRequests?, maxAsyncSize?, maxInitialRequests?, maxInitialSize?, maxSize?, minChunks?, minRemainingSize?, minSize?, minSizeReduction?, name?, usedExports? }
-			   -> Options object for splitting chunks into smaller chunks."
+			   -> Options object for splitting chunks into smaller chunks.
+			   Did you mean optimization.splitChunks.[cacheGroups.*].idHint (BREAKING CHANGE since webpack 5)?"
+		`)
+		);
+		createTestCase("node.process", { node: { process: false } }, (msg) =>
+			expect(msg).toMatchInlineSnapshot(`
+			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
+			 - configuration.node has an unknown property 'process'. These properties are valid:
+			   object { __dirname?, __filename?, global? }
+			   -> Options object for node compatibility features.
+			   Did you mean to use the ProvidePlugin to process the process variable to modules as polyfill
+			   BREAKING CHANGE: webpack 5 no longer provided Node.js polyfills by default.
+			   Note: if you are using 'node.process: false', you can just remove that as this is the default behavior now.
+			   To provide a polyfill to modules use:
+			   new ProvidePlugin({ process: \\"process\\" }) and npm install process.?"
+		`)
+		);
+
+		createTestCase("node.Buffer", { node: { Buffer: false } }, (msg) =>
+			expect(msg).toMatchInlineSnapshot(`
+			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
+			 - configuration.node has an unknown property 'Buffer'. These properties are valid:
+			   object { __dirname?, __filename?, global? }
+			   -> Options object for node compatibility features.
+			   Did you mean to use the ProvidePlugin to process the Buffer variable to modules as polyfill
+			   BREAKING CHANGE: webpack 5 no longer provided Node.js polyfills by default.
+			   Note: if you are using 'node.Buffer: false', you can just remove that as this is the default behavior now.
+			   To provide a polyfill to modules use:
+			   new ProvidePlugin({ Buffer: [\\"buffer\\", \\"Buffer\\"] }) and npm install buffer.?"
 		`)
 		);
 		createTestCase(
